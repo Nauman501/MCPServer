@@ -1,0 +1,183 @@
+2025-08-08 18:09:13,932 - INFO - Application startup
+2025-08-08 18:09:16,508 - INFO - Application startup
+2025-08-08 18:09:16,989 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:09:16,989 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:09:16,991 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:09:17,011 - INFO - PDF saved and validated: ../storage/temp\d70930d9-68d6-4033-806d-f9eb606e3da5\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:09:17,119 - INFO - Barcode extraction succeeded for ../storage/temp\d70930d9-68d6-4033-806d-f9eb606e3da5\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:09:17,119 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:09:17,231 - INFO - Patient search function called
+2025-08-08 18:09:17,232 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:09:17,346 - INFO - Status updated
+2025-08-08 18:09:17,346 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:09:17,459 - INFO - File data added
+2025-08-08 18:09:17,459 - INFO - Add filesdata function success
+2025-08-08 18:09:25,278 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:09:26,874 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:09:26,874 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:09:27,406 - INFO - Status updated
+2025-08-08 18:09:27,406 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:09:27,406 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:09:27,406 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:09:27,531 - INFO - File data updated
+2025-08-08 18:09:27,531 - INFO - Update filesdata function success
+2025-08-08 18:09:27,531 - INFO - category_list: updated
+2025-08-08 18:09:27,531 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:09:27,531 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:11:15,067 - INFO - Application startup
+2025-08-08 18:11:18,366 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:11:18,366 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:11:18,368 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:11:18,381 - INFO - PDF saved and validated: ../storage/temp\12a42214-774c-4ab3-a83d-ca44efae1147\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:11:18,490 - INFO - Barcode extraction succeeded for ../storage/temp\12a42214-774c-4ab3-a83d-ca44efae1147\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:11:18,490 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:11:18,534 - INFO - Patient search function called
+2025-08-08 18:11:18,534 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:11:19,521 - INFO - Status updated
+2025-08-08 18:11:19,521 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:11:19,696 - INFO - File data added
+2025-08-08 18:11:19,696 - INFO - Add filesdata function success
+2025-08-08 18:11:27,575 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:11:29,125 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:11:29,125 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:11:29,625 - INFO - Status updated
+2025-08-08 18:11:29,626 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:11:29,626 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:11:29,626 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:11:29,764 - INFO - File data updated
+2025-08-08 18:11:29,764 - INFO - Update filesdata function success
+2025-08-08 18:11:29,764 - INFO - category_list: updated
+2025-08-08 18:11:29,764 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:11:29,764 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:12:03,066 - INFO - Application startup
+2025-08-08 18:12:04,648 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:12:04,649 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:12:04,650 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:12:04,658 - INFO - PDF saved and validated: ../storage/temp\e45557b4-df0e-45e3-92e5-b2c8a68bceeb\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:12:04,771 - INFO - Barcode extraction succeeded for ../storage/temp\e45557b4-df0e-45e3-92e5-b2c8a68bceeb\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:12:04,771 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:12:04,816 - INFO - Patient search function called
+2025-08-08 18:12:04,816 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:12:05,745 - INFO - Status updated
+2025-08-08 18:12:05,745 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:12:05,857 - INFO - File data added
+2025-08-08 18:12:05,857 - INFO - Add filesdata function success
+2025-08-08 18:12:13,603 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:12:15,166 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:12:15,166 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:12:15,853 - INFO - Status updated
+2025-08-08 18:12:15,853 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:12:15,854 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:12:15,854 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:12:15,924 - INFO - File data updated
+2025-08-08 18:12:15,924 - INFO - Update filesdata function success
+2025-08-08 18:12:15,924 - INFO - category_list: updated
+2025-08-08 18:12:15,924 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:12:15,924 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:15:18,897 - INFO - Application startup
+2025-08-08 18:15:19,021 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:15:19,021 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:15:19,031 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:15:19,068 - INFO - PDF saved and validated: ../storage/temp\a99efe3b-07cf-4cbb-8bf5-8559018fa9ca\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:15:19,173 - INFO - Barcode extraction succeeded for ../storage/temp\a99efe3b-07cf-4cbb-8bf5-8559018fa9ca\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:15:19,173 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:15:19,216 - INFO - Patient search function called
+2025-08-08 18:15:19,217 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:15:19,999 - INFO - Status updated
+2025-08-08 18:15:19,999 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:15:20,107 - INFO - File data added
+2025-08-08 18:15:20,108 - INFO - Add filesdata function success
+2025-08-08 18:15:27,801 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:15:29,377 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:15:29,378 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:15:30,079 - INFO - Status updated
+2025-08-08 18:15:30,079 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:15:30,079 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:15:30,079 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:15:30,174 - INFO - File data updated
+2025-08-08 18:15:30,174 - INFO - Update filesdata function success
+2025-08-08 18:15:30,174 - INFO - category_list: updated
+2025-08-08 18:15:30,174 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:15:30,175 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:17:11,466 - INFO - Application startup
+2025-08-08 18:17:11,595 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:17:11,595 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:17:11,596 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:17:11,606 - INFO - PDF saved and validated: ../storage/temp\89ca7d63-411e-4927-ade2-a0f1596bd233\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:17:11,709 - INFO - Barcode extraction succeeded for ../storage/temp\89ca7d63-411e-4927-ade2-a0f1596bd233\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:17:11,709 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:17:11,749 - INFO - Patient search function called
+2025-08-08 18:17:11,749 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:17:12,227 - INFO - Status updated
+2025-08-08 18:17:12,227 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:17:12,342 - INFO - File data added
+2025-08-08 18:17:12,342 - INFO - Add filesdata function success
+2025-08-08 18:17:20,208 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:17:21,775 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:17:21,775 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:17:22,327 - INFO - Status updated
+2025-08-08 18:17:22,327 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:17:22,327 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:17:22,327 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:17:22,408 - INFO - File data updated
+2025-08-08 18:17:22,409 - INFO - Update filesdata function success
+2025-08-08 18:17:22,409 - INFO - category_list: updated
+2025-08-08 18:17:22,409 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:17:22,409 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:20:29,049 - INFO - Application startup
+2025-08-08 18:22:11,689 - INFO - Application startup
+2025-08-08 18:22:31,842 - INFO - Application startup
+2025-08-08 18:22:33,128 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:22:33,128 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:22:33,128 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:22:33,137 - INFO - PDF saved and validated: ../storage/temp\59f5dce4-5e4b-42c0-87c8-bcb7bef6f910\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:22:33,237 - INFO - Barcode extraction succeeded for ../storage/temp\59f5dce4-5e4b-42c0-87c8-bcb7bef6f910\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:22:33,238 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:22:33,280 - INFO - Patient search function called
+2025-08-08 18:22:33,281 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:22:33,754 - INFO - Status updated
+2025-08-08 18:22:33,754 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:22:34,185 - INFO - File data added
+2025-08-08 18:22:34,185 - INFO - Add filesdata function success
+2025-08-08 18:22:41,986 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:22:43,581 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:22:43,582 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:22:43,820 - INFO - Status updated
+2025-08-08 18:22:43,820 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:22:43,820 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:22:43,820 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:22:44,271 - INFO - File data updated
+2025-08-08 18:22:44,271 - INFO - Update filesdata function success
+2025-08-08 18:22:44,271 - INFO - category_list: updated
+2025-08-08 18:22:44,271 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:22:44,271 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:23:46,734 - INFO - Application startup
+2025-08-08 18:27:24,795 - INFO - Application startup
+2025-08-08 18:28:12,886 - INFO - Queued upload for 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:28:12,886 - INFO - Dispatching task: process_first_page_of_pdf with args: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:28:12,890 - INFO - Processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:28:12,906 - INFO - PDF saved and validated: ../storage/temp\d6530192-55eb-437e-aabc-d44192fbb339\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 18:28:13,018 - INFO - Barcode extraction succeeded for ../storage/temp\d6530192-55eb-437e-aabc-d44192fbb339\10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf on attempt 1
+2025-08-08 18:28:13,018 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:28:13,061 - INFO - Patient search function called
+2025-08-08 18:28:13,061 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Splitting Started, statusCode: 30
+2025-08-08 18:28:13,257 - INFO - Status updated
+2025-08-08 18:28:13,257 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:28:13,889 - INFO - File data added
+2025-08-08 18:28:13,889 - INFO - Add filesdata function success
+2025-08-08 18:28:21,684 - INFO - Parsing patient info from barcode: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:28:23,349 - INFO - Split PDF saved to ../storage\fae1dc95-f657-4da0-93f4-fdffda1d3348\categories, len(categories): 10
+2025-08-08 18:28:23,349 - INFO - Updating status for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348, status: Wait for approval, statusCode: 40
+2025-08-08 18:28:24,345 - INFO - Status updated
+2025-08-08 18:28:24,345 - INFO - Status updated for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:28:24,345 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:28:24,345 - INFO - Updating filesdata for patientUUID: fae1dc95-f657-4da0-93f4-fdffda1d3348
+2025-08-08 18:28:24,980 - INFO - File data updated
+2025-08-08 18:28:24,980 - INFO - Update filesdata function success
+2025-08-08 18:28:24,980 - INFO - category_list: updated
+2025-08-08 18:28:24,980 - INFO - status_update called for fae1dc95-f657-4da0-93f4-fdffda1d3348 with status "waiting for approval"
+2025-08-08 18:28:24,980 - INFO - Completed processing PDF: 10_cat_ali_khan_fae1dc95-f657-4da0-93f4-fdffda1d3348.pdf
+2025-08-08 19:59:08,595 - INFO - Application startup
+2025-08-08 19:59:11,037 - INFO - Application startup
+2025-08-08 20:01:39,521 - INFO - Application startup
+2025-08-08 20:01:45,368 - INFO - Application startup

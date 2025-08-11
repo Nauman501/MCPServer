@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Search{% endblock %}
+
+{% block content %}
+<!-- Search Form Card -->
+<div class="row mb-1">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Patient Search Filters
+            </div>
+            <div class="card-body">
+                <form id="patient-search-form">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-2 col-md-3 col-6">
+                            <label for="name" class="form-label">Name <span class="text-danger" id="name-required" style="display: none;">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="name" name="name" placeholder="First name">
+                        </div>
+                        <div class="col-lg-2 col-md-3 col-6">
+                            <label for="surName" class="form-label">Surname <span class="text-danger" id="surname-required" style="display: none;">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="surName" name="surName" placeholder="Last name">
+                        </div>
+                        <div class="col-lg-2 col-md-3 col-6">
+                            <label for="dateOfBirth" class="form-label">Date of Birth <span class="text-danger" id="dob-required" style="display: none;">*</span></label>
+                            <input type="date" class="form-control form-control-sm" id="dateOfBirth" name="dateOfBirth">
+                        </div>
+                        <div class="col-lg-2 col-md-3 col-6">
+                            <label for="genderCode" class="form-label">Gender <span class="text-danger" id="gender-required" style="display: none;">*</span></label>
+                            <select class="form-select form-select-sm" id="genderCode" name="genderCode">
+                                <option value="">Select Gender</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-lg-4 col-12">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-search"></i>
+                                    Search
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="clear-filters-btn">
+                                    <i class="bi bi-x-circle"></i>
+                                    Clear
+                                </button>
+                                <button type="button" class="btn btn-success btn-sm" id="add-patient-btn">
+                                    <i class="bi bi-person-plus"></i>
+                                    Add Patient
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Results Section -->
+<div class="row">
+    <div class="col-12">
+        <!-- Statistics will be injected here by JS -->
+        <div id="search-statistics" class="mb-1"></div>
+
+        <!-- Results Table -->
+        <div class="card">
+            <div class="card-header">
+                Patient Records
+            </div>
+            <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                <table class="table table-hover table-sm align-middle mb-0">
+                    <thead class="table-light" style="position: sticky;  top: 0; z-index: 2;">
+                        <tr>
+                            <th style="width: 60px;">#Sr</th>
+                            <th>Name</th>
+                            <th>Surname</th>
+                            <th style="width: 120px;">Date of Birth</th>
+                            <th style="width: 100px;">Gender</th>
+                            <th style="width: 120px;">Actual Categories</th>
+                            <th style="width: 140px;">Barcode</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patient-table-body">
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="bi bi-search me-2"></i>
+                                Search for patients to see results
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-1" aria-label="Patient pagination">
+            <ul class="pagination justify-content-center" id="patient-pagination">
+                <!-- Pagination will be injected by JS -->
+            </ul>
+        </nav>
+    </div>
+</div>
+<!-- Compact Barcode Modal -->
+<div class="modal fade" id="barcodeModal" tabindex="-1" aria-labelledby="barcodeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <form id="barcode-form">
+        <div class="modal-header py-2">
+          <i class="bi bi-qr-code me-2"></i>
+          <h5 class="modal-title" id="barcodeModalLabel">Generate Patient Barcode</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="barcodeModalClose"></button>
+        </div>
+        <div class="modal-body py-3">
+          <div class="row g-2">
+            <input type="hidden" name="patientUUID">
+
+            <!-- Row 1: Personal Information -->
+            <div class="col-md-3">
+              <label class="form-label required">Name</label>
+              <input type="text" class="form-control form-control-sm" name="name" required placeholder="First name">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Surname</label>
+              <input type="text" class="form-control form-control-sm" name="surName" placeholder="Last name">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label required">Date Of Birth</label>
+              <input type="date" class="form-control form-control-sm" name="dateOfBirth" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label required">Gender</label>
+              <select class="form-select form-select-sm" name="genderID" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Row 2: Address Information -->
+            <div class="col-md-4">
+              <label class="form-label required">Address Line 1</label>
+              <input type="text" class="form-control form-control-sm" name="address1" required placeholder="Street address">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Address Line 2</label>
+              <input type="text" class="form-control form-control-sm" name="address2" placeholder="Apt, suite, etc.">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Address Line 3</label>
+              <input type="text" class="form-control form-control-sm" name="address3" placeholder="City, state, zip">
+            </div>
+
+            <!-- Row 3: Contact Information -->
+            <div class="col-md-4">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control form-control-sm" name="mobile" placeholder="Phone number">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control form-control-sm" name="email" placeholder="Email address">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required">Total Patient Categories</label>
+              <input type="number" class="form-control form-control-sm" name="actualCategory" required min="1" max="999" placeholder="e.g., 5">
+            </div>
+          </div>
+
+          <div class="alert alert-danger mt-2 d-none" id="barcodeModal-warning" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Beautiful Modal Footer -->
+        <div class="modal-footer">
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <div class="text-muted small">
+              <i class="bi bi-qr-code me-1"></i>
+              Generate barcode for patient identification
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancel
+              </button>
+              <button type="button" class="btn btn-outline-primary" id="generateBarcodeOnly">
+                <i class="bi bi-qr-code me-2"></i>
+                Generate Only
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle me-2"></i>
+                Update & Generate
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- Compact Add Patient Modal -->
+<div class="modal fade" id="addPatientModal" tabindex="-1" aria-labelledby="addPatientModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <form id="add-patient-form">
+        <div class="modal-header py-2">
+          <i class="bi bi-person-plus me-2"></i>
+          <h5 class="modal-title" id="addPatientModalLabel">Add New Patient</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="addPatientModalClose"></button>
+        </div>
+        <div class="modal-body py-3">
+          <div class="row g-2">
+            <!-- Row 1: Personal Information -->
+            <div class="col-md-3">
+              <label class="form-label required">Name</label>
+              <input type="text" class="form-control form-control-sm" name="name" required placeholder="First name">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label required">Surname</label>
+              <input type="text" class="form-control form-control-sm" name="surName" required placeholder="Last name">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label required">Date Of Birth</label>
+              <input type="date" class="form-control form-control-sm" name="dateOfBirth" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label required">Gender</label>
+              <select class="form-select form-select-sm" name="genderID" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Row 2: Address Information -->
+            <div class="col-md-4">
+              <label class="form-label required">Address Line 1</label>
+              <input type="text" class="form-control form-control-sm" name="address1" required placeholder="Street address">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Address Line 2</label>
+              <input type="text" class="form-control form-control-sm" name="address2" placeholder="Apt, suite, etc.">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Address Line 3</label>
+              <input type="text" class="form-control form-control-sm" name="address3" placeholder="City, state, zip">
+            </div>
+
+            <!-- Row 3: Contact & Additional Information -->
+            <div class="col-md-4">
+              <label class="form-label required">Phone</label>
+              <input type="text" class="form-control form-control-sm" name="mobile" required placeholder="Phone number">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required">Email</label>
+              <input type="email" class="form-control form-control-sm" name="email" required placeholder="Email address">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required">Charge Type</label>
+              <input type="text" class="form-control form-control-sm" name="chargeType" required placeholder="Insurance, Self-pay">
+            </div>
+          </div>
+
+          <div class="alert alert-danger mt-2 d-none" id="addPatientModal-warning" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Beautiful Modal Footer -->
+        <div class="modal-footer">
+          <div class="d-flex justify-content-between align-items-center w-100">
+            <div class="text-muted small">
+              <i class="bi bi-info-circle me-1"></i>
+              All required fields must be completed
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-success" id="addPatientSubmit">
+                <i class="bi bi-person-plus me-2"></i>
+                Add Patient
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %} 

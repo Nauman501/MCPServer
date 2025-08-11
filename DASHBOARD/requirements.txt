@@ -1,0 +1,12 @@
+Flask
+gunicorn==21.2.0
+waitress
+python-dotenv
+PyPDF2
+PyMuPDF
+pyzbar
+Pillow
+pylibdmtx
+reportlab
+setuptools
+elasticsearch==7.17.0

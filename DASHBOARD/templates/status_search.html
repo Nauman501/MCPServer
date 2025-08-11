@@ -1,0 +1,974 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Status{% endblock %}
+
+{% block content %}
+
+<style>
+/* Ensure sidebar and categories container use full height and scroll stays inside */
+.border-end {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.border-end {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+}
+
+#preview-categories-container {
+    flex: 1 1 0 !important;
+    height: 97% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+.bg-gradient-dark {
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.bg-gradient-light {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.file-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+.file-card:hover {
+    border: 1px solid rgba(0,123,255,0.3) !important;
+}
+
+.file-card .thumbnail-img {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.file-card:hover .thumbnail-img {
+    filter: brightness(1.05) contrast(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.thumbnail-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.thumbnail-overlay {
+    backdrop-filter: blur(2px);
+}
+
+.modal-xl {
+    max-width: 97%;
+}
+
+.preview-approve-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+
+.preview-approve-btn:hover {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.preview-reject-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+    border: none;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+
+.preview-reject-btn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #dc2626 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .modal-xl {
+        max-width: 97%;
+    }
+
+    .preview-approve-btn,
+    .preview-reject-btn {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Compact Preview Modal Styles */
+.modal-header.py-2 {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+}
+
+.compact-info-bar {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.compact-file-card {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    border-radius: 8px !important;
+}
+
+.compact-file-card:hover {
+    border: 1px solid rgba(0,123,255,0.2) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.compact-thumbnail {
+    height: 120px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 6px 6px 0 0;
+}
+
+.compact-thumbnail .thumbnail-img {
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.compact-card-body {
+    padding: 0.5rem !important;
+    background: white;
+}
+
+.compact-badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.compact-btn {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}
+
+.compact-stats {
+    font-size: 0.6rem;
+    padding: 0.25rem;
+    border-radius: 4px;
+    background: rgba(248, 249, 250, 0.8);
+}
+
+@media (max-width: 576px) {
+    .file-card {
+        margin-bottom: 0.5rem;
+    }
+
+    .compact-thumbnail {
+        height: 100px !important;
+    }
+
+    .compact-card-body {
+        padding: 0.375rem !important;
+    }
+
+    .compact-btn {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+@media (min-width: 1400px) {
+    .col-xl-2 {
+        flex: 0 0 auto;
+        width: 16.66666667%;
+    }
+}
+
+/* Custom responsive classes for search filters */
+@media (max-width: 767px) {
+    .col-lg-1-96 {
+        flex: 0 0 auto;
+        width: 48% !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .col-auto.ms-auto {
+        flex: 0 0 auto;
+        width: 100% !important;
+        margin-top: 0.5rem;
+    }
+
+    .col-auto.ms-auto .d-flex {
+        justify-content: center;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .col-lg-1-96 {
+        flex: 0 0 auto;
+        width: 19.6% !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .col-lg-1-96 {
+        flex: 0 0 auto;
+        width: 15.68% !important;
+    }
+}
+
+/* Professional Files Preview Modal Styles */
+.files-preview-modal {
+    --preview-primary: #2c5aa0;
+    --preview-primary-light: #4a7bc8;
+    --preview-secondary: #6c757d;
+    --preview-light: #f8f9fa;
+    --preview-border: #dee2e6;
+    --preview-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --preview-success: #28a745;
+    --preview-info: #17a2b8;
+    --preview-white: #ffffff;
+}
+
+/* ========== NEW REFACTORED THUMBNAIL CARD SYSTEM ========== */
+
+/* Two-column grid container */
+/* Three-column grid container for thumbnails */
+.thumbnail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+}
+
+/* Individual thumbnail card - Portrait format */
+/* Updated thumbnail card: reduce height by 25% (aspect-ratio 3/3) */
+/* Reduce height by 10% (aspect-ratio 3/3.6) */
+.thumbnail-card {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 4/4; /* Reduced height by 10% */
+    border: 2px solid transparent;
+}
+
+.thumbnail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-color: rgba(44, 90, 160, 0.3);
+}
+
+.thumbnail-card.active {
+    border-color: #2c5aa0;
+    box-shadow: 0 4px 16px rgba(44, 90, 160, 0.3);
+}
+
+/* Thumbnail image container - fills entire card except category name area */
+/* Show only upper half of the image, with 10% zoom */
+.thumbnail-image-container {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 32px); /* Reserve 32px for category name */
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+/* Thumbnail image - perfect fit with no white space */
+/* Show only upper half with 10% zoom */
+.thumbnail-image {
+    width: 100%;
+    height: 200%;
+    object-fit: cover;
+    object-position: top center;
+    /* transform: scale(1.1); */
+    display: block;
+    border: none;
+    padding: 4%;
+    margin: 0;
+}
+
+/* Fallback state when no thumbnail */
+.thumbnail-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    color: #6c757d;
+}
+
+/* Sequence number - transparent background, top right corner */
+
+/* Category name at bottom */
+/* Category name: allow up to 20 characters, ellipsis, show full name on hover */
+/* Category name: allow up to 30 characters, always show start, ellipsis for overflow, font reduced by 15% */
+/* Category name: wrap to second line if >30 chars, hide after 60 chars, show full name on hover */
+.thumbnail-category-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 32px;
+    max-height: 48px;
+    background: #ffffff;
+    display: block;
+    padding: 4px 8px;
+    font-size: 0.6375rem; /* 15% smaller than 0.75rem */
+    font-weight: 600;
+    color: #2c5aa0;
+    text-align: left;
+    border-top: 1px solid #e9ecef;
+    max-width: 100%;
+    cursor: pointer;
+    overflow: hidden;
+    word-break: break-all;
+    line-height: 1.2;
+}
+.thumbnail-category-name span {
+    display: inline;
+    white-space: pre-line;
+    word-break: break-all;
+}
+.thumbnail-category-name .cat-part1 {
+    display: block;
+    max-width: 100%;
+}
+.thumbnail-category-name .cat-part2 {
+    display: block;
+    max-width: 100%;
+}
+.thumbnail-category-name .cat-part3 {
+    display: none;
+}
+.thumbnail-category-name[data-fullname]:hover::after {
+    content: attr(data-fullname);
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #2c5aa0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(44,90,160,0.15);
+    white-space: normal;
+    z-index: 100;
+    max-width: 320px;
+    pointer-events: none;
+}
+
+/* PDF Viewer Styles */
+.pdf-viewer-container {
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pdf-viewer-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Scrollbar Styling for Categories */
+#preview-categories-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+#preview-categories-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#preview-categories-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+#preview-categories-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive adjustments for smaller screens */
+
+html, body {
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.modal-dialog {
+    max-width: 97vw !important;
+    height: 97vh !important;
+    margin: 2vh !important;
+    padding: 0 !important;
+}
+
+.modal-content {
+    height: 97vh !important;
+    min-height: 97vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.modal-body {
+    height: calc(100vh - 70px) !important;
+    min-height: calc(100vh - 70px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Loading and Error States */
+.preview-state-container {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Narrow theme adjustments */
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--preview-primary) 0%, #1e4a8c 100%);
+}
+
+/* Professional Header Styling */
+.modal-header.bg-gradient-primary {
+    background: linear-gradient(135deg, #2c5aa0 0%, #1e4a8c 100%) !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header .btn-light {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+    color: #1e4a8c !important;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    text-shadow: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+.modal-header .btn-light:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    color: #1e4a8c !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.modal-header .btn-light:disabled {
+    background: rgba(255, 255, 255, 0.7) !important;
+    color: rgba(30, 74, 140, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Patient Info Icons */
+.modal-header .bg-white.bg-opacity-20 {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Enhanced icon visibility */
+.modal-header .bg-white.bg-opacity-20 i {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Professional text styling */
+.modal-header .text-white-50 {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.modal-header .font-monospace {
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Enhanced text visibility for modal header */
+.modal-header .text-white {
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.modal-header .fw-medium {
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Ensure proper contrast for all states */
+.preview-loading-state {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+}
+
+.preview-error-state {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+}
+
+.preview-no-files-state {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+}
+
+.preview-pdf-container {
+    background-color: #f8f9fa !important;
+    color: #495057 !important;
+}
+
+
+
+/* Enhanced visibility for all modal header elements */
+.modal-header.bg-gradient-primary * {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Specific button text enhancement */
+.modal-header .btn-light,
+.modal-header .btn-light:hover,
+.modal-header .btn-light:focus,
+.modal-header .btn-light:active {
+    text-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+/* Patient UUID and other monospace text */
+.modal-header .font-monospace {
+    background: rgba(0, 0, 0, 0.1) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+
+
+/* Button contrast fixes */
+.btn-outline-primary {
+    color: #2c5aa0 !important;
+    border-color: #2c5aa0 !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: #2c5aa0 !important;
+    border-color: #2c5aa0 !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+    color: #6c757d !important;
+    border-color: #6c757d !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+/* Categories list container - uses new thumbnail grid system */
+#preview-categories-list {
+    padding: 8px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+}
+
+#preview-categories-container {
+    min-height: calc(5 * 150px); /* 5 rows for portrait cards */
+}
+
+/* Remove old category thumbnail margins */
+#preview-categories-list .thumbnail-card {
+    margin-bottom: 0 !important;
+}
+
+/* Enhanced two-column layout styling */
+@media (min-width: 769px) {
+    #preview-categories-list {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+    }
+
+}
+
+/* Ensure proper alignment for odd number of categories */
+#preview-categories-list .thumbnail-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 4px);
+    justify-self: start;
+}
+</style>
+<!-- Search Form Card -->
+<div class="row mb-1">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Status Search Filters
+            </div>
+            <div class="card-body">
+                <form id="status-search-form">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-1-96 col-md-2-94 col-5-88" style="flex: 0 0 auto; width: 15.68%;">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control form-control-sm" id="name" name="name" placeholder="First name">
+                        </div>
+                        <div class="col-lg-1-96 col-md-2-94 col-5-88" style="flex: 0 0 auto; width: 15.68%;">
+                            <label for="surName" class="form-label">Surname</label>
+                            <input type="text" class="form-control form-control-sm" id="surName" name="surName" placeholder="Last name">
+                        </div>
+                        <div class="col-lg-1-96 col-md-2-94 col-5-88" style="flex: 0 0 auto; width: 15.68%;">
+                            <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control form-control-sm" id="dateOfBirth" name="dateOfBirth">
+                        </div>
+                        <div class="col-lg-1-96 col-md-2-94 col-5-88" style="flex: 0 0 auto; width: 15.68%;">
+                            <label for="genderName" class="form-label">Gender</label>
+                            <select class="form-select form-select-sm" id="genderName" name="genderName">
+                                <option value="">All Genders</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-lg-1-96 col-md-2-94 col-5-88" style="flex: 0 0 auto; width: 15.68%;">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select form-select-sm" id="status" name="status">
+                                <option value="">All Status</option>
+                                <option value="barcode generated">Barcode Generated</option>
+                                <option value="splitting started">Splitting Started</option>
+                                <option value="splitting completed">Splitting Completed</option>
+                                <option value="waiting for approval">Waiting for Approval</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="error">Error</option>
+                            </select>
+                        </div>
+
+                        <div class="col-auto ms-auto">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-search"></i>
+                                    Search
+                                </button>
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="load-all-status-btn">
+                                    <i class="bi bi-list-ul"></i>
+                                    Load All
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="clear-status-filters-btn">
+                                    <i class="bi bi-x-circle"></i>
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+<div class="row">
+    <div class="col-12">
+        <!-- Statistics will be injected here by JS -->
+        <div id="status-statistics" class="mb-1"></div>
+
+        <!-- Results Table -->
+        <div class="card">
+            <div class="card-header">
+                Job Status Records
+            </div>
+            <div class="table-responsive" style="max-height: 500px; overflow-y: auto; overflow-x: hidden;">
+                <table class="table table-hover table-sm align-middle mb-0" style="font-size: 0.744rem; table-layout: fixed; width: 100%; min-width: 100%;">
+                    <thead class="table-light" style="position: sticky; top: 0; z-index: 2; font-size: 0.686rem;">
+                        <tr>
+                            <th style="width: 16.8px; padding: 0.168rem 0.084rem; text-align: center;">#</th>
+                            <th style="width: 63px; padding: 0.168rem 0.252rem; word-wrap: break-word;">Name</th>
+                            <th style="width: 63px; padding: 0.168rem 0.252rem; word-wrap: break-word;">Surname</th>
+                            <th style="width: 50px; padding: 0.168rem 0.168rem; text-align: center;">Date of Birth</th>
+                            <th style="width: 30px; padding: 0.168rem 0.084rem; text-align: center;">Gender</th>
+                            <th style="width: 71.4px; padding: 0.168rem 0.252rem;">Status</th>
+                            <th style="width: 50px; padding: 0.168rem 0.168rem; text-align: center;">Updated Time</th>
+                            <th style="width: 100px; padding: 0.168rem 0.084rem; text-align: center;">Error</th>
+                            <th style="width: 42px; padding: 0.168rem 0.084rem; text-align: center; line-height: 1.05;">Actual<br>Categories</th>
+                            <th style="width: 42px; padding: 0.168rem 0.084rem; text-align: center; line-height: 1.05;">Splitted<br>Categories</th>
+                            <th style="width: 50.4px; padding: 0.168rem 0.168rem; text-align: center;">Preview</th>
+                            <th style="width: 67.2px; padding: 0.168rem 0.252rem; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="status-table-body">
+                        <tr>
+                            <td colspan="12" class="text-center text-muted py-4">
+                                <i class="bi bi-search me-2"></i>
+                                Search for status records to see results
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-1" aria-label="Status pagination">
+            <ul class="pagination justify-content-center" id="status-pagination">
+                <!-- Pagination will be injected by JS -->
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Professional Files Preview Modal - Refactored -->
+<div class="modal fade" id="filesPreviewModal" tabindex="-1" aria-labelledby="filesPreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 97vw; max-height: 100vh; margin: 0 auto;">
+        <div class="modal-content h-100 border-0 shadow-lg" style="height: 100vh;">
+
+            <!-- Professional Header -->
+            <div class="modal-header bg-gradient-primary text-white border-0" style="padding: 0.6rem 1rem; min-height: 65px;">
+                <div class="d-flex align-items-center justify-content-between w-100">
+                    <!-- Patient Information Section -->
+                    <div class="d-flex align-items-center gap-4">
+                        <!-- Patient Details -->
+                        <div class="d-flex align-items-center">
+                            <div class="bg-white bg-opacity-20 rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-person-fill text-white" style="font-size: 1.1rem;"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-white" style="font-size: 0.95rem; line-height: 1.2;">
+                                    <span id="preview-patient-name">Loading...</span> <span id="preview-patient-surname"></span>
+                                </div>
+                                <div class="text-white-50 font-monospace" style="font-size: 0.75rem; line-height: 1.1;">
+                                    ID: <span id="preview-patient-uuid">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Parent File Section -->
+                        <div class="d-flex align-items-center">
+                            <div class="bg-white bg-opacity-20 rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-file-earmark-pdf-fill text-white" style="font-size: 1.1rem;"></i>
+                            </div>
+                            <div>
+                                <div class="text-white fw-medium" style="font-size: 0.8rem; line-height: 1.2;">
+                                    <span id="preview-parent-file">Loading...</span>
+                                </div>
+                                <button class="btn btn-light btn-sm mt-1" id="preview-parent-file-btn"
+                                        style="font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: 600;">
+                                    <i class="bi bi-eye me-1"></i>View Parent PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Categories Count -->
+                        <div class="d-flex align-items-center">
+                            <div class="bg-white bg-opacity-20 rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-files text-white" style="font-size: 1.1rem;"></i>
+                            </div>
+                            <div>
+                                <div class="text-white fw-bold" style="font-size: 1.1rem; line-height: 1.2;">
+                                    <span id="preview-split-count">0</span>
+                                </div>
+                                <div class="text-white-50" style="font-size: 0.7rem; line-height: 1.1;">
+                                    Categories
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Approve/Reject/Close Buttons -->
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-success btn-sm preview-approve-btn" id="preview-approve-btn" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 6px;">
+                            <i class="bi bi-check-circle me-1"></i>Approve
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm preview-reject-btn" id="preview-reject-btn" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 6px;">
+                            <i class="bi bi-x-circle me-1"></i>Reject
+                        </button>
+                        <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal" aria-label="Close" style="font-size: 1rem; border-radius: 6px;">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="modal-body p-0 d-flex" style="height: calc(100vh - 70px); overflow: hidden;">
+
+                <!-- Left Sidebar - Categories (40%) -->
+                <div class="border-end" style="width: 40%; min-width: 280px; display: flex; flex-direction: column; background-color: #ffffff;">
+
+                    <!-- Categories Header -->
+                    <div class="p-2 border-bottom bg-white">
+                        <h6 class="mb-1 text-primary fw-bold" style="font-size: 0.75rem; line-height: 1.1;">
+                            <i class="bi bi-grid-3x3-gap me-1" style="font-size: 0.7rem;"></i>Split Categories
+                        </h6>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="preview-loading" class="flex-grow-1 d-flex align-items-center justify-content-center" style="background-color: #ffffff;">
+                        <div class="text-center">
+                            <div class="spinner-border mb-3" role="status" style="width: 2rem; height: 2rem; color: #2c5aa0;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mb-0" style="font-size: 0.8rem; color: #6c757d;">Loading files...</p>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="preview-error" class="flex-grow-1 d-flex align-items-center justify-content-center d-none" style="background-color: #ffffff;">
+                        <div class="text-center p-3">
+                            <i class="bi bi-exclamation-triangle mb-3" style="font-size: 2rem; color: #ffc107;"></i>
+                            <h6 class="mb-2" style="color: #856404;">Unable to Load Files</h6>
+                            <p class="small mb-3" style="color: #6c757d;" id="preview-error-message">An error occurred while loading the files.</p>
+                            <button class="btn btn-sm" onclick="loadFilesData(currentPreviewPatientUUID)"
+                                    style="background-color: #2c5aa0; border-color: #2c5aa0; color: white;">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Try Again
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- No Files State -->
+                    <div id="preview-no-files" class="flex-grow-1 d-flex align-items-center justify-content-center d-none" style="background-color: #ffffff;">
+                        <div class="text-center p-3">
+                            <div class="rounded-circle p-3 mx-auto mb-3"
+                                 style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background-color: #fff3cd; border: 1px solid #ffeaa7;">
+                                <i class="bi bi-file-earmark-x" style="font-size: 1.5rem; color: #856404;"></i>
+                            </div>
+                            <h6 class="mb-2" style="color: #856404;">No Split Files</h6>
+                            <p class="small mb-0" style="color: #6c757d;">PDF splitting not performed yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Categories List -->
+                    <div id="preview-categories-container" class="flex-grow-1 d-none" style="overflow-y: auto;">
+                    <div id="preview-categories-list" class="thumbnail-grid p-1">
+    <!-- Categories will be dynamically inserted here, without sequence number -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content Area - PDF Viewer (60%) -->
+                <div class="flex-grow-1 d-flex flex-column" style="width: 60%;">
+
+                    <!-- PDF Viewer Header -->
+                    <div class="p-2 border-bottom bg-white">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h6 class="mb-0 text-primary fw-bold" style="font-size: 0.75rem; line-height: 1.1;">
+                                <i class="bi bi-file-earmark-pdf me-1" style="font-size: 0.7rem;"></i>
+                                <span id="preview-current-file">Select a file to preview</span>
+                            </h6>
+                            <div class="d-flex gap-1">
+                                <button class="btn btn-outline-primary btn-sm" id="preview-download-btn" style="display: none; font-size: 0.65rem; padding: 0.2rem 0.4rem;">
+                                    <i class="bi bi-download me-1"></i>Download
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" id="preview-fullscreen-btn" style="display: none; font-size: 0.65rem; padding: 0.2rem 0.4rem;">
+                                    <i class="bi bi-arrows-fullscreen me-1"></i>Fullscreen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF Viewer Content -->
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center" id="preview-pdf-container" style="background-color: #f8f9fa;">
+                        <div class="text-center">
+                            <i class="bi bi-file-earmark-pdf" style="font-size: 3rem; color: #6c757d; opacity: 0.6;"></i>
+                            <p class="mt-3 mb-0" style="font-size: 0.9rem; color: #495057;">Click on a category thumbnail to view the PDF</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Viewer Modal -->
+<div class="modal fade" id="pdfViewerModal" tabindex="-1" aria-labelledby="pdfViewerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="pdfViewerModalLabel">
+                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                    <span id="pdf-viewer-title">PDF Viewer</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div id="pdf-viewer-loading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading PDF...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Loading PDF file...</p>
+                </div>
+                <div id="pdf-viewer-error" class="text-center py-5 d-none">
+                    <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">Unable to Load PDF</h5>
+                    <p class="text-muted">The PDF file could not be loaded.</p>
+                </div>
+                <iframe id="pdf-viewer-frame" class="w-100 d-none" style="height: calc(100vh - 120px); border: none;"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+// Attach event listeners for modal Approve/Reject buttons
+document.addEventListener('DOMContentLoaded', function() {
+    var approveBtn = document.getElementById('preview-approve-btn');
+    var rejectBtn = document.getElementById('preview-reject-btn');
+    if (approveBtn) {
+        approveBtn.onclick = function() {
+            var patientUUID = window.currentPreviewPatientUUID || document.getElementById('preview-patient-uuid')?.textContent?.trim();
+            approveStatus(patientUUID, 'approved');
+        };
+    }
+    if (rejectBtn) {
+        rejectBtn.onclick = function() {
+            var patientUUID = window.currentPreviewPatientUUID || document.getElementById('preview-patient-uuid')?.textContent?.trim();
+            approveStatus(patientUUID, 'rejected');
+        };
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Splitter Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+        .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #007bff; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .response { margin-top: 20px; padding: 10px; border-radius: 4px; background: #e9ecef; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload PDF Files</h2>
+        <form id="uploadForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="pdfFiles">Select PDF files:</label>
+                <input type="file" id="pdfFiles" name="file" accept="application/pdf" multiple required>
+            </div>
+            <button type="submit">Upload</button>
+        </form>
+        <div id="response" class="response" style="display:none;"></div>
+    </div>
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const files = document.getElementById('pdfFiles').files;
+            const responseDiv = document.getElementById('response');
+            responseDiv.style.display = 'none';
+            responseDiv.innerHTML = '';
+            if (!username || files.length === 0) {
+                responseDiv.innerHTML = 'Please enter a username and select at least one PDF file.';
+                responseDiv.style.display = 'block';
+                return;
+            }
+            for (let i = 0; i < files.length; i++) {
+                const formData = new FormData();
+                formData.append('username', username);
+                formData.append('file', files[i]);
+                try {
+                    const res = await fetch('/uploadpdf', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+                    responseDiv.innerHTML += `<strong>${files[i].name}:</strong> ${JSON.stringify(data)}<br>`;
+                } catch (err) {
+                    responseDiv.innerHTML += `<strong>${files[i].name}:</strong> Error uploading file.<br>`;
+                }
+                responseDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+services:
+  dashboard:
+    build:
+      context: "./DASHBOARD"
+      dockerfile: Dockerfile
+    env_file:
+      - "./DASHBOARD/.env.local"   # file exists per your ls
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  s3uploader:
+    build:
+      context: "./S3UploadingService"
+      dockerfile: Dockerfile
+    env_file:
+      - "./S3UploadingService/env.local"  # adjust to the file you want: env.dev/env.local/env.prod
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    # if this is actually a background worker using worker_service.py, make sure the Dockerfile CMD runs that
+
+  splitter:
+    build:
+      context: "./Splitter"
+      dockerfile: Dockerfile
+    env_file:
+      - "./Splitter/.env.local"
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
